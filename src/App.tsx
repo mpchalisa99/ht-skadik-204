@@ -6256,7 +6256,7 @@ export default function App() {
           <div className="flex items-center justify-between px-1 shrink-0 pt-0.5">
             <div className="flex items-center">
               <TacticalLogoBadge
-                src="/assets/aistudio/1796891837133-picsay_c6d8bc6c.png"
+                src="/assets/aistudio/swabhuwanapaksa_954409ac.jpg"
                 alt="Swa Bhuwana Paksa"
                 fallbackLabel="SWA"
                 fallbackIcon={Shield}
@@ -6269,7 +6269,7 @@ export default function App() {
             </div>
             <div className="flex items-center">
               <TacticalLogoBadge
-                src="/assets/aistudio/1796891567707-picsay_47503f00.png"
+                src="/assets/aistudio/1794622160588_bf320b0e-picsay__1__166e4b0f.png"
                 alt="Skadik 204 / Petir"
                 fallbackLabel="204"
                 fallbackIcon={Zap}
