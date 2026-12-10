@@ -6232,7 +6232,7 @@ export default function App() {
           <div className="flex items-center justify-between px-1 shrink-0 pt-0.5">
             <div className="flex items-center">
               <img
-                src="/public/assets/aistudio/1796891837133-picsay_c6d8bc6c.png"
+                src="/assets/aistudio/1796891837133-picsay_c6d8bc6c.png"
                 alt="Swa Bhuwana Paksa"
                 className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525]"
               />
@@ -6244,7 +6244,7 @@ export default function App() {
             </div>
             <div className="flex items-center">
               <img
-                src="/public/assets/aistudio/1796891567707-picsay_47503f00.png"
+                src="/assets/aistudio/1796891567707-picsay_47503f00.png"
                 alt="Skadik 204 / Petir"
                 className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525]"
               />
