@@ -495,6 +495,29 @@ const MiniWidgetMicLevelText = React.memo(function MiniWidgetMicLevelText() {
   return <span ref={spanRef}>MIC: {liveAudioMeterStore.getSnapshot().voxInputLevel}%</span>;
 });
 
+function TacticalLogoBadge({ src, alt, fallbackLabel, fallbackIcon: Icon }: { src: string; alt: string; fallbackLabel: string; fallbackIcon: any }) {
+  const [hasError, setHasError] = useState(false);
+  if (hasError) {
+    return (
+      <div
+        title={alt}
+        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525] flex flex-col items-center justify-center text-[9px] font-extrabold text-[#23dcff]"
+      >
+        <Icon className="w-3.5 h-3.5 text-[#23dcff]" />
+        <span className="leading-none scale-90">{fallbackLabel}</span>
+      </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setHasError(true)}
+      className="w-9 h-9 sm:w-10 sm:h-10 object-cover rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525]"
+    />
+  );
+}
+
 export default function App() {
   const { isInstallable, isInstalled, install } = usePWAInstall();
 
@@ -6232,10 +6255,11 @@ export default function App() {
           {/* 1. HEADER TEKS & LOGO (SWA BHUWANA PAKSA & SKADIK 204 / PETIR) */}
           <div className="flex items-center justify-between px-1 shrink-0 pt-0.5">
             <div className="flex items-center">
-              <img
-                src={LOGO_SWA_BHUWANA_PAKSA}
+              <TacticalLogoBadge
+                src="/assets/aistudio/1796891837133-picsay_c6d8bc6c.png"
                 alt="Swa Bhuwana Paksa"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525]"
+                fallbackLabel="SWA"
+                fallbackIcon={Shield}
               />
             </div>
             <div className="text-center flex-1 px-1">
@@ -6244,10 +6268,11 @@ export default function App() {
               </h1>
             </div>
             <div className="flex items-center">
-              <img
-                src={LOGO_SKADIK_204}
+              <TacticalLogoBadge
+                src="/assets/aistudio/1796891567707-picsay_47503f00.png"
                 alt="Skadik 204 / Petir"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525]"
+                fallbackLabel="204"
+                fallbackIcon={Zap}
               />
             </div>
           </div>
