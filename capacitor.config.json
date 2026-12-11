@@ -1,0 +1,14 @@
+{
+  "appId": "id.mil.tniau.skadik204.tacticalptt",
+  "appName": "TACTICAL NET-COMM SKADIK 204",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "backgroundColor": "#031525"
+  }
+}

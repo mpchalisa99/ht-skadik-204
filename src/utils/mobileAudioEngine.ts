@@ -1436,8 +1436,59 @@ export async function registerTacticalBackgroundServiceWorker(
   }
 }
 
+interface TacticalNativeAndroidBridge {
+  isNativeAndroid?: () => boolean;
+  startBackgroundService?: (callsign: string, channel: number, status: string) => void;
+  updateBackgroundStatus?: (callsign: string, channel: number, status: string) => void;
+  stopBackgroundService?: () => void;
+  isIgnoringBatteryOptimizations?: () => boolean;
+  requestIgnoreBatteryOptimizations?: () => void;
+  requestRuntimePermissions?: () => void;
+}
+
+function getNativeAndroidBridge(): TacticalNativeAndroidBridge | null {
+  if (typeof window === 'undefined') return null;
+  const win = window as Window & { TacticalNativeBridge?: TacticalNativeAndroidBridge };
+  return win.TacticalNativeBridge ?? null;
+}
+
+export function isNativeAndroidApk(): boolean {
+  try {
+    return Boolean(getNativeAndroidBridge()?.isNativeAndroid?.());
+  } catch {
+    return false;
+  }
+}
+
+export function isAndroidBatteryOptimizationIgnored(): boolean {
+  try {
+    const bridge = getNativeAndroidBridge();
+    if (!bridge?.isNativeAndroid?.()) return true;
+    return Boolean(bridge.isIgnoringBatteryOptimizations?.());
+  } catch {
+    return true;
+  }
+}
+
+export function requestAndroidBatteryOptimizationExemption(): void {
+  try {
+    getNativeAndroidBridge()?.requestIgnoreBatteryOptimizations?.();
+  } catch {
+    // Ignore
+  }
+}
+
+export function stopNativeAndroidBackgroundService(): void {
+  try {
+    getNativeAndroidBridge()?.stopBackgroundService?.();
+  } catch {
+    // Ignore
+  }
+}
+
 /**
  * Sends a lightweight KEEP_ALIVE_PING message to the background worker thread
+ * (and native Android Foreground Service if running inside the APK)
  * to keep the JS audio/WebSocket event loop active in background mode.
  */
 export function sendServiceWorkerKeepAlivePing(payload: {
@@ -1455,6 +1506,20 @@ export function sendServiceWorkerKeepAlivePing(payload: {
     }
   } catch {
     // Ignore worker message error
+  }
+
+  try {
+    const bridge = getNativeAndroidBridge();
+    if (bridge?.isNativeAndroid?.()) {
+      const statusText = payload.voxEnabled
+        ? 'VOX SIAGA BACKGROUND (AKTIF)'
+        : payload.minimized
+        ? 'MODE LATAR BELAKANG • RX STANDBY'
+        : 'PTT & MESH AKTIF (ANTI-SLEEP)';
+      bridge.updateBackgroundStatus?.(payload.callsign || 'UNIT', payload.channel || 12, statusText);
+    }
+  } catch {
+    // Ignore native bridge error
   }
 }
 

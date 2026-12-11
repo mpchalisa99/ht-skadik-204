@@ -68,6 +68,10 @@ import {
   sendServiceWorkerKeepAlivePing,
   subscribeToBackgroundWorkerTicks,
   SilentKeepAliveSession,
+  isNativeAndroidApk,
+  isAndroidBatteryOptimizationIgnored,
+  requestAndroidBatteryOptimizationExemption,
+  stopNativeAndroidBackgroundService,
 } from './utils/mobileAudioEngine';
 import {
   TACTICAL_AUTH_SESSION_KEY,
@@ -494,6 +498,29 @@ const MiniWidgetMicLevelText = React.memo(function MiniWidgetMicLevelText() {
 
   return <span ref={spanRef}>MIC: {liveAudioMeterStore.getSnapshot().voxInputLevel}%</span>;
 });
+
+function TacticalLogoBadge({ src, alt, fallbackLabel, fallbackIcon: Icon }: { src: string; alt: string; fallbackLabel: string; fallbackIcon: any }) {
+  const [hasError, setHasError] = useState(false);
+  if (hasError) {
+    return (
+      <div
+        title={alt}
+        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525] flex flex-col items-center justify-center text-[9px] font-extrabold text-[#23dcff]"
+      >
+        <Icon className="w-3.5 h-3.5 text-[#23dcff]" />
+        <span className="leading-none scale-90">{fallbackLabel}</span>
+      </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setHasError(true)}
+      className="w-9 h-9 sm:w-10 sm:h-10 object-cover rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525]"
+    />
+  );
+}
 
 export default function App() {
   const { isInstallable, isInstalled, install } = usePWAInstall();
@@ -4846,7 +4873,8 @@ export default function App() {
       scannerStreamRef.current = null;
     }
 
-    // 3. Hentikan Keep-Alive Silent Audio Stream & tutup AudioContext
+    // 3. Hentikan Keep-Alive Silent Audio Stream, Foreground Service Android & tutup AudioContext
+    stopNativeAndroidBackgroundService();
     if (keepAliveSessionRef.current) {
       keepAliveSessionRef.current.stop();
       setIsSilentKeepAliveRunning(false);
@@ -6229,27 +6257,11 @@ export default function App() {
 
         {/* MAIN VERTICAL TACTICAL STACK - FITS 100% WITHIN ONE PHONE SCREEN */}
         <div className="flex-1 min-h-0 w-full max-w-[540px] mx-auto px-3 py-1.5 flex flex-col justify-between gap-1.5 overflow-hidden">
-          {/* 1. HEADER TEKS & LOGO (SWA BHUWANA PAKSA & SKADIK 204 / PETIR) */}
-          <div className="flex items-center justify-between px-1 shrink-0 pt-0.5">
-            <div className="flex items-center">
-              <img
-                src={LOGO_SWA_BHUWANA_PAKSA}
-                alt="Swa Bhuwana Paksa"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525]"
-              />
-            </div>
-            <div className="text-center flex-1 px-1">
-              <h1 className="font-tactical text-[19px] sm:text-[24px] leading-none font-extrabold tracking-[0.05em] text-[#e9fcff] cyan-glow-text">
-                TACTICAL NET-COMM SKADIK 204
-              </h1>
-            </div>
-            <div className="flex items-center">
-              <img
-                src={LOGO_SKADIK_204}
-                alt="Skadik 204 / Petir"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525]"
-              />
-            </div>
+          {/* 1. HEADER TEKS: TACTICAL NET-COMM SKADIK 204 */}
+          <div className="text-center shrink-0 pt-0.5">
+            <h1 className="font-tactical text-[22px] sm:text-[26px] leading-none font-extrabold tracking-[0.06em] text-[#e9fcff] cyan-glow-text">
+              TACTICAL NET-COMM SKADIK 204
+            </h1>
           </div>
 
           {/* 2. CARD STATUS JARINGAN (MAXIMIZED TOP PANEL) */}
@@ -7835,40 +7847,60 @@ export default function App() {
 
                   {settingsTab === 'apkGuide' && (
                     <div className="space-y-3 text-xs text-cyan-100 leading-relaxed">
-                      <div className="p-3 rounded-xl bg-[#021526] border border-cyan-400/35 space-y-1.5">
+                      <div className="p-3 rounded-xl bg-[#021526] border border-[#23dcff]/50 space-y-1.5">
                         <div className="font-bold text-[#23dcff]">
-                          1. Deploy ke Vercel (Sudah Siap 100%)
+                          1. Proyek APK Native Android (Capacitor + Foreground Service)
                         </div>
-                        <p className="text-[11px] text-cyan-100/85">
-                          Proyek ini sudah dilengkapi file{' '}
-                          <code className="text-white font-telemetry">vercel.json</code>{' '}
-                          dengan header izin Microphone, Autoplay, Fullscreen,
-                          dan PWA Service Worker. Cukup push ke GitHub dan
-                          import di Vercel.
+                        <p className="text-[11px] text-cyan-100/90">
+                          Proyek ini telah dikemas dengan folder native{' '}
+                          <code className="text-white font-telemetry">android/</code>{' '}
+                          beserta{' '}
+                          <code className="text-white font-telemetry">
+                            TacticalBackgroundService.java
+                          </code>{' '}
+                          (Android 14+ Foreground Service tipe{' '}
+                          <strong className="text-white">microphone|mediaPlayback</strong>,{' '}
+                          <strong className="text-white">PARTIAL_WAKE_LOCK</strong>, dan{' '}
+                          <strong className="text-white">WiFi Low-Latency Lock</strong>)
+                          agar PTT, VOX, WebSocket &amp; WebRTC tetap bekerja 24/7 meski
+                          membuka APK lain.
                         </p>
+                        {isNativeAndroidApk() && !isAndroidBatteryOptimizationIgnored() && (
+                          <button
+                            type="button"
+                            onClick={() => requestAndroidBatteryOptimizationExemption()}
+                            className="mt-1.5 w-full py-2 px-3 rounded-lg cyan-btn-glow text-[#02182b] text-[11px] font-extrabold tracking-wide cursor-pointer"
+                          >
+                            IZINKAN JALAN DI BACKGROUND (MATIKAN HEMAT BATERAI)
+                          </button>
+                        )}
                       </div>
 
                       <div className="p-3 rounded-xl bg-[#021526] border border-cyan-400/35 space-y-1.5">
                         <div className="font-bold text-[#23dcff]">
-                          2. Setting Wajib di WebToApp / WebIntoApp agar APK Berfungsi:
+                          2. Build File .APK Permanen (Otomatis via GitHub atau Android Studio)
                         </div>
                         <ul className="list-disc pl-4 space-y-1 text-[11px] text-cyan-100/90">
                           <li>
-                            Masukkan URL Vercel Anda (wajib{' '}
-                            <strong className="text-white">https://</strong> agar
-                            Android WebView mengizinkan akses microphone).
+                            <strong className="text-white">GitHub Actions (Tanpa PC):</strong>{' '}
+                            Push repo ini ke GitHub, buka tab{' '}
+                            <strong className="text-white">Actions &rarr; Build Native Android APK</strong>, lalu unduh file{' '}
+                            <code className="text-white font-telemetry">app-debug.apk</code> dari Artifacts.
                           </li>
                           <li>
-                            Aktifkan izin{' '}
-                            <strong className="text-white">
-                              Microphone / Record Audio
-                            </strong>{' '}
-                            di pengaturan Permissions WebToApp.
+                            <strong className="text-white">Android Studio / Terminal:</strong>{' '}
+                            Jalankan{' '}
+                            <code className="text-white font-telemetry">npm run android:apk</code>{' '}
+                            untuk menghasilkan APK di{' '}
+                            <code className="text-white font-telemetry">
+                              android/app/build/outputs/apk/debug/app-debug.apk
+                            </code>.
                           </li>
                           <li>
-                            Aktifkan opsi{' '}
-                            <strong className="text-white">Full Screen Mode</strong>{' '}
-                            &amp; <strong className="text-white">Keep Screen On</strong>.
+                            Setelah terinstal di HP, izinkan{' '}
+                            <strong className="text-white">Mikrofon, Notifikasi</strong>, dan{' '}
+                            <strong className="text-white">Baterai Tidak Dibatasi</strong>{' '}
+                            agar tetap aktif di background saat membuka aplikasi lain.
                           </li>
                         </ul>
                       </div>
