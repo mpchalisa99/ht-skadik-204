@@ -6257,11 +6257,29 @@ export default function App() {
 
         {/* MAIN VERTICAL TACTICAL STACK - FITS 100% WITHIN ONE PHONE SCREEN */}
         <div className="flex-1 min-h-0 w-full max-w-[540px] mx-auto px-3 py-1.5 flex flex-col justify-between gap-1.5 overflow-hidden">
-          {/* 1. HEADER TEKS: TACTICAL NET-COMM SKADIK 204 */}
-          <div className="text-center shrink-0 pt-0.5">
-            <h1 className="font-tactical text-[22px] sm:text-[26px] leading-none font-extrabold tracking-[0.06em] text-[#e9fcff] cyan-glow-text">
-              TACTICAL NET-COMM SKADIK 204
-            </h1>
+          {/* 1. HEADER TEKS & LOGO (SWA BHUWANA PAKSA & SKADIK 204 / PETIR) */}
+          <div className="flex items-center justify-between px-1 shrink-0 pt-0.5">
+            <div className="flex items-center shrink-0">
+              <TacticalLogoBadge
+                src={LOGO_SWA_BHUWANA_PAKSA}
+                alt="Swa Bhuwana Paksa"
+                fallbackLabel="SWA"
+                fallbackIcon={Shield}
+              />
+            </div>
+            <div className="text-center flex-1 px-1.5">
+              <h1 className="font-tactical text-[20px] sm:text-[24px] leading-none font-extrabold tracking-[0.05em] text-[#e9fcff] cyan-glow-text">
+                TACTICAL NET-COMM SKADIK 204
+              </h1>
+            </div>
+            <div className="flex items-center shrink-0">
+              <TacticalLogoBadge
+                src={LOGO_SKADIK_204}
+                alt="Skadik 204 / Bala Widyatama"
+                fallbackLabel="204"
+                fallbackIcon={Zap}
+              />
+            </div>
           </div>
 
           {/* 2. CARD STATUS JARINGAN (MAXIMIZED TOP PANEL) */}
