@@ -88,19 +88,34 @@ define(['./workbox-f0c192c2'], (function (workbox) { 'use strict';
     "revision": "1872c500de691dce40960bb85481de07"
   }, {
     "url": "index.html",
-    "revision": "39094509f760be43b401375bf03a7f9a"
+    "revision": "86908f3d72487ab8e76a1de069052136"
   }, {
     "url": "icon.svg",
-    "revision": "744571a473faeb65a94143cd0b152ed7"
+    "revision": "2c2e7d902fdf4111f70ba1ddd7dcee5d"
   }, {
-    "url": "assets/index-uD72GU9T.js",
+    "url": "icon.png",
+    "revision": "70da7a2df9e1770946878afc91c61c9d"
+  }, {
+    "url": "icon-512.png",
+    "revision": "51b4a702a8139aafdfc540eb8e785eb1"
+  }, {
+    "url": "icon-192.png",
+    "revision": "58e5bf89b2174dc89c5a53e9ff7c3e68"
+  }, {
+    "url": "favicon.ico",
+    "revision": "b58266a5a09052e5f984f2331647b7fb"
+  }, {
+    "url": "apple-touch-icon.png",
+    "revision": "580f1678cbdace907b58812893ab9ee5"
+  }, {
+    "url": "assets/index-Dj1Rx6if.css",
     "revision": null
   }, {
-    "url": "assets/index-D66QKh0i.css",
+    "url": "assets/index-C07s3PrR.js",
     "revision": null
   }, {
     "url": "icon.svg",
-    "revision": "744571a473faeb65a94143cd0b152ed7"
+    "revision": "2c2e7d902fdf4111f70ba1ddd7dcee5d"
   }, {
     "url": "manifest.webmanifest",
     "revision": "7d5972a23596b44db061f8c7e136b141"
