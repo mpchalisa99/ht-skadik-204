@@ -501,24 +501,67 @@ const MiniWidgetMicLevelText = React.memo(function MiniWidgetMicLevelText() {
 
 function TacticalLogoBadge({ src, alt, fallbackLabel, fallbackIcon: Icon }: { src: string; alt: string; fallbackLabel: string; fallbackIcon: any }) {
   const [hasError, setHasError] = useState(false);
-  if (hasError) {
-    return (
-      <div
-        title={alt}
-        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525] flex flex-col items-center justify-center text-[9px] font-extrabold text-[#23dcff]"
-      >
-        <Icon className="w-3.5 h-3.5 text-[#23dcff]" />
-        <span className="leading-none scale-90">{fallbackLabel}</span>
-      </div>
-    );
-  }
+
   return (
-    <img
-      src={src}
-      alt={alt}
-      onError={() => setHasError(true)}
-      className="w-9 h-9 sm:w-10 sm:h-10 object-cover rounded-full border border-cyan-400/60 shadow-[0_0_10px_rgba(35,220,255,0.45)] bg-[#031525]"
-    />
+    <div
+      title={alt}
+      className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-[#04233f] via-[#02172b] to-[#010e1c] border-[1.5px] border-[#0c4a6e] shadow-[0_0_14px_rgba(14,165,233,0.42),inset_0_0_10px_rgba(2,132,199,0.55)] flex items-center justify-center shrink-0 p-[3px]"
+    >
+      {/* Lingkaran Biru Gelap HUD Reticle & Segmented Cyan Ring */}
+      <svg
+        viewBox="0 0 48 48"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+      >
+        <circle
+          cx="24"
+          cy="24"
+          r="22"
+          fill="none"
+          stroke="#075985"
+          strokeWidth="1.2"
+          strokeOpacity="0.9"
+        />
+        <circle
+          cx="24"
+          cy="24"
+          r="21.5"
+          fill="none"
+          stroke="#23dcff"
+          strokeWidth="1.4"
+          strokeDasharray="11 5"
+          strokeLinecap="round"
+          strokeOpacity="0.82"
+        />
+        <line x1="24" y1="0.5" x2="24" y2="3.5" stroke="#38bdf8" strokeWidth="1.5" />
+        <line x1="24" y1="44.5" x2="24" y2="47.5" stroke="#38bdf8" strokeWidth="1.5" />
+        <line x1="0.5" y1="24" x2="3.5" y2="24" stroke="#38bdf8" strokeWidth="1.5" />
+        <line x1="44.5" y1="24" x2="47.5" y2="24" stroke="#38bdf8" strokeWidth="1.5" />
+      </svg>
+
+      {/* Bingkai Dalam Biru Gelap HUD */}
+      <div className="relative w-full h-full rounded-full overflow-hidden border border-[#23dcff]/75 bg-[#021629] flex items-center justify-center shadow-[inset_0_0_8px_rgba(2,21,38,0.9)]">
+        {hasError ? (
+          <div className="flex flex-col items-center justify-center text-[8px] font-extrabold text-[#23dcff]">
+            <Icon className="w-3.5 h-3.5 text-[#23dcff]" />
+            <span className="leading-none scale-90">{fallbackLabel}</span>
+          </div>
+        ) : (
+          <>
+            <img
+              src={src}
+              alt={alt}
+              onError={() => setHasError(true)}
+              className="w-full h-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full pointer-events-none shadow-[inset_0_0_6px_rgba(2,20,38,0.85)] ring-1 ring-inset ring-[#083358]/70"
+            />
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 

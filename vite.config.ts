@@ -10,8 +10,15 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       VitePWA({
-        registerType: 'prompt',
-        includeAssets: ['icon.svg'],
+        registerType: 'autoUpdate',
+        includeAssets: [
+          'icon.svg',
+          'icon.png',
+          'icon-192.png',
+          'icon-512.png',
+          'apple-touch-icon.png',
+          'favicon.ico',
+        ],
         manifest: {
           id: '/',
           name: 'TACTICAL NET-COMM SKADIK 204',
@@ -26,6 +33,18 @@ export default defineConfig(() => {
           scope: '/',
           icons: [
             {
+              src: '/icon-192.png',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: '/icon-512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable',
+            },
+            {
               src: '/icon.svg',
               sizes: '192x192 512x512',
               type: 'image/svg+xml',
@@ -34,6 +53,10 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          cleanupOutdatedCaches: true,
+          skipWaiting: true,
+          clientsClaim: true,
+          navigateFallbackDenylist: [/^\/api\//],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['**/assets/aistudio/**'],

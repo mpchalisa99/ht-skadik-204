@@ -67,14 +67,10 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-f0c192c2'], (function (workbox) { 'use strict';
+define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
 
-  self.addEventListener('message', event => {
-    if (event.data && event.data.type === 'SKIP_WAITING') {
-      self.skipWaiting();
-    }
-  });
-
+  self.skipWaiting();
+  workbox.clientsClaim();
   /**
    * The precacheAndRoute() method efficiently caches and responds to
    * requests for URLs in the manifest.
@@ -88,7 +84,7 @@ define(['./workbox-f0c192c2'], (function (workbox) { 'use strict';
     "revision": "1872c500de691dce40960bb85481de07"
   }, {
     "url": "index.html",
-    "revision": "8bf3483431587634a4f388e05bf4918b"
+    "revision": "550f7ad082ec1a23e197148b8dad6c16"
   }, {
     "url": "icon.svg",
     "revision": "2c2e7d902fdf4111f70ba1ddd7dcee5d"
@@ -108,19 +104,36 @@ define(['./workbox-f0c192c2'], (function (workbox) { 'use strict';
     "url": "apple-touch-icon.png",
     "revision": "580f1678cbdace907b58812893ab9ee5"
   }, {
-    "url": "assets/index-BvLa255c.css",
+    "url": "assets/index-CwgDufiL.css",
     "revision": null
   }, {
-    "url": "assets/index-BII2HHAX.js",
+    "url": "assets/index-CubTKP5e.js",
     "revision": null
+  }, {
+    "url": "apple-touch-icon.png",
+    "revision": "580f1678cbdace907b58812893ab9ee5"
+  }, {
+    "url": "favicon.ico",
+    "revision": "b58266a5a09052e5f984f2331647b7fb"
+  }, {
+    "url": "icon-192.png",
+    "revision": "58e5bf89b2174dc89c5a53e9ff7c3e68"
+  }, {
+    "url": "icon-512.png",
+    "revision": "51b4a702a8139aafdfc540eb8e785eb1"
+  }, {
+    "url": "icon.png",
+    "revision": "70da7a2df9e1770946878afc91c61c9d"
   }, {
     "url": "icon.svg",
     "revision": "2c2e7d902fdf4111f70ba1ddd7dcee5d"
   }, {
     "url": "manifest.webmanifest",
-    "revision": "7d5972a23596b44db061f8c7e136b141"
+    "revision": "583209027cd8ec55e615428c8e799029"
   }], {});
   workbox.cleanupOutdatedCaches();
-  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html")));
+  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
+    denylist: [/^\/api\//]
+  }));
 
 }));
